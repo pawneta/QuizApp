@@ -1,0 +1,63 @@
+﻿<UserControl x:Class="Quiz.View.NewQuestionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Quiz.View"
+              xmlns:vm="clr-namespace:Quiz.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition  Height="0.2*"/>
+
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0.25*"/>
+        </Grid.ColumnDefinitions>
+        <Label Grid.Row="1" Grid.Column="2" Content="Poprawna?" Foreground="AliceBlue"  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15"  />
+        <Label Grid.Row="0" Grid.Column="0" Content="Wpisz treść pytania:"  Foreground="AliceBlue" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="30" Height="50" />
+        <TextBox Grid.Row="0" Grid.Column="1" Height="50" Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+        <Label Grid.Row="2" Grid.Column="0" Content="Podaj odpowiedź a:"  Foreground="AliceBlue" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="30" Height="50" />
+        <TextBox Grid.Row="2" Grid.Column="1" Height="50" Text="{Binding Answer_1, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+        <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Vertical"  VerticalAlignment="Center" Margin="10" >
+            <RadioButton Name="RadioTrue_1" Content="Prawda" Foreground="LightGray" FontSize="15" GroupName="Answer_A" IsChecked="{Binding IsAnswer1True}"/>
+            <RadioButton Name="RadioFalse_1" Content="Fałsz"  Foreground="LightGray" FontSize="15" GroupName="Answer_A"/>
+        </StackPanel>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Podaj odpowiedź b:"  Foreground="AliceBlue" FontWeight="Bold"  HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="30" Height="50" />
+        <TextBox Grid.Row="3" Grid.Column="1" Height="50" Text="{Binding Answer_2, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+        <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Vertical"  VerticalAlignment="Center" Margin="10" >
+            <RadioButton Name="RadioTrue_2" Content="Prawda" Foreground="LightGray" FontSize="15" GroupName="Answer_B" IsChecked="{Binding IsAnswer2True}"/>
+            <RadioButton Name="RadioFalse_2" Content="Fałsz" Foreground="LightGray" FontSize="15" GroupName="Answer_B"/>
+        </StackPanel>
+        <Label Grid.Row="4" Grid.Column="0" Content="Podaj odpowiedź c:"  Foreground="AliceBlue" FontWeight="Bold"  HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="30" Height="50" />
+        <TextBox Grid.Row="4" Grid.Column="1"  Height="50" Text="{Binding Answer_3, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+        <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Vertical"  VerticalAlignment="Center" Margin="10" >
+            <RadioButton Name="RadioTrue_3" Content="Prawda" Foreground="LightGray" FontSize="15" GroupName="Answer_C" IsChecked="{Binding IsAnswer3True}"/>
+            <RadioButton Name="RadioFalse_3" Content="Fałsz" Foreground="LightGray" FontSize="15" GroupName="Answer_C"/>
+        </StackPanel>
+        <Label Grid.Row="5" Grid.Column="0" Content="Podaj odpowiedź d:"  Foreground="AliceBlue" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="30" Height="50" />
+        <TextBox Grid.Row="5" Grid.Column="1" Height="50" Text="{Binding Answer_4, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+        <StackPanel Grid.Row="5" Grid.Column="2" Orientation="Vertical"  VerticalAlignment="Center" Margin="10" >
+            <RadioButton Name="RadioTrue_4" Content="Prawda" Foreground="LightGray" FontSize="15" GroupName="Answer_D" IsChecked="{Binding IsAnswer4True}"/>
+            <RadioButton Name="RadioFalse_4" Content="Fałsz" Foreground="LightGray" FontSize="15" GroupName="Answer_D"/>
+        </StackPanel>
+        <Button Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" 
+            Content="Dodaj pytanie" Height="40" Width="150" 
+            HorizontalAlignment="Right" Margin="10" VerticalAlignment="Bottom"
+            Style="{StaticResource ModernButtonTheme}"
+            Command="{Binding Add}"
+            IsEnabled="{Binding AddAvailable, Mode=OneWay}"/>
+        <Button Grid.Row="6" Grid.Column="0" Content="Powrót do menu głównego" Style="{StaticResource ModernButtonTheme}" Height="40" Width="150" HorizontalAlignment="Left" Margin="10" VerticalAlignment="Bottom" Command="{Binding StartWindowViewModelCommand}"/>
+    </Grid>
+</UserControl>

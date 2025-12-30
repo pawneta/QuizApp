@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="Quiz.View.SolveQuizView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Quiz.View"
+             xmlns:vm="clr-namespace:Quiz.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid RenderTransformOrigin="0.506,0.517">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="78*"/>
+            <RowDefinition Height="78*"/>
+            <RowDefinition Height="78*"/>
+            <RowDefinition Height="78*"/>
+            <RowDefinition Height="78*"/>
+            <RowDefinition Height="65*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Big StackPanel containing all the other elements -->
+
+        <StackPanel Grid.Row="0" Grid.RowSpan="5" Grid.Column="1" Orientation="Vertical"  Margin="10">
+            <TextBox Grid.Column="1" Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center" FontSize="20" Margin="0,0,70,0" Height="54"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1">
+                <Label Content="A)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Answer_1, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center"/>
+                <CheckBox Height="20" Width="80" HorizontalAlignment="Right" Margin="20" VerticalAlignment="Center" IsChecked="{Binding Check1}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1">
+                <Label Content="B)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Answer_2, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center"/>
+                <CheckBox Height="20" Width="80" HorizontalAlignment="Right" Margin="20" VerticalAlignment="Center" IsChecked="{Binding Check2}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1">
+                <Label Content="C)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Answer_3, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center"/>
+                <CheckBox Height="20" Width="80" HorizontalAlignment="Right" Margin="20" VerticalAlignment="Center" IsChecked="{Binding Check3}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1">
+                <Label Content="D)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Answer_4, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center"/>
+                <CheckBox Height="20" Width="80" HorizontalAlignment="Right" Margin="20" VerticalAlignment="Center" IsChecked="{Binding Check4}"/>
+            </StackPanel>
+        </StackPanel>
+
+
+        <Button Grid.Row="5" Grid.Column="0" Content="Zakończ" Height="40" Width="150" HorizontalAlignment="Left" Margin="60,0,0,0" VerticalAlignment="Center" Command="{Binding StartWindowViewModelCommand}" Style="{StaticResource ModernButtonTheme}"/>
+        <Button Grid.Row="5" Grid.Column="1" Content="Następne pytanie" Height="40" Width="150" HorizontalAlignment="Left" Margin="350,0,0,0" VerticalAlignment="Center" Command="{Binding GoToNextQuestionCommand}" IsEnabled="{Binding NextAvailable, Mode=OneWay}" Style="{StaticResource ModernButtonTheme}"/>
+        <TextBox TextWrapping="Wrap" Text="Pytania wielokrotnego wyboru, zaznacz prawidłowe odpowiedzi:" IsReadOnly="True" Margin="10,10,28,10"/>
+        <Label Content="{Binding czas}"  Height="58" Margin="20,1,38,0" Grid.Row="2" VerticalAlignment="Top" FontSize="30"/>
+        <Label Content="Twój Czas:" HorizontalAlignment="Left" Height="29" Margin="0,49,0,0" Grid.Row="1" VerticalAlignment="Top" Width="115" Grid.RowSpan="2"/>
+    </Grid>
+</UserControl>
